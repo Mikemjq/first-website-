@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chocolate Haven Hotel</title>
+  <meta name="description" content="A boutique, chocolate‑themed hotel. Book rooms, explore events, and indulge in cocoa‑infused experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --choco-900:#3b2214;  /* deep cocoa */
+      --choco-800:#4a2818;
+      --choco-700:#5b311d;
+      --choco-600:#6d3a22;
+      --choco-500:#824425;  /* brand */
+      --choco-400:#9b5a30;
+      --choco-300:#bf7a44;
+      --choco-200:#d9a673;
+      --choco-100:#f0dfc7;  /* praline */
+      --cream:#fff8ef;
+      --accent:#c97b2a;     /* caramel */
+      --mint:#3aa688;       /* mint garnish */
+      --shadow: 0 10px 30px rgba(0,0,0,.15);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--choco-900);background:linear-gradient(180deg,var(--cream),#fff)}
+    a{color:var(--mint);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin-inline:auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border:none;padding:.9rem 1.2rem;border-radius:999px;cursor:pointer;font-weight:700;box-shadow:var(--shadow);transition:.2s transform,.2s box-shadow}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,123,42,.45)}
+    .btn.alt{background:var(--mint)}
+    header.site{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.8);backdrop-filter:saturate(160%) blur(6px);border-bottom:1px solid #eddcc6}
+    header .container{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    nav a{padding:.6rem .8rem;border-radius:999px}
+    nav a:hover{background:var(--choco-100)}
+    .logo{display:flex;align-items:center;gap:.7rem;font-weight:900;color:var(--choco-900)}
+    .logo svg{width:34px;height:34px}
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:radial-gradient(1200px 500px at 50% -10%, var(--choco-200), transparent 70%), radial-gradient(800px 320px at 10% 10%, var(--choco-100), transparent 60%), radial-gradient(800px 320px at 90% 15%, #ffede0, transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0}
+    .pill{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #eddcc6;padding:.35rem .7rem;border-radius:999px;font-size:.9rem}
+    .card{background:#fff;border:1px solid #eddcc6;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card.pad{padding:24px}
+    .badges{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1.2rem}
+    /* Sections */
+    section{padding:72px 0}
+    h1{font-size:clamp(2rem, 3.6vw, 3.2rem);line-height:1.1;margin:0 0 12px}
+    h2{font-size:clamp(1.6rem,2.4vw,2.2rem);margin:0 0 18px}
+    h3{margin:.2rem 0 .6rem}
+    p.lead{font-size:1.1rem;color:#5a4438}
+    /* Booking */
+    .booking{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .booking input,.booking select{width:100%;padding:.85rem;border:1px solid #e8d4bd;border-radius:12px;background:#fff}
+    .booking .btn{grid-column:span 1}
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .booking{grid-template-columns:repeat(2,1fr)}
+      .booking .btn{grid-column:1/-1}
+    }
+    /* Rooms */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media (max-width:900px){.grid-3{grid-template-columns:1fr}}
+    .room{overflow:hidden}
+    .room .meta{display:flex;justify-content:space-between;align-items:center;color:#6b5246}
+    .price{font-weight:900}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:200px;gap:10px}
+    .gallery>div{overflow:hidden;border-radius:14px;border:1px solid #eddcc6;background:#fff;box-shadow:var(--shadow)}
+    .gallery svg{width:100%;height:100%;object-fit:cover;display:block}
+    @media (max-width:900px){.gallery{grid-template-columns:1fr;grid-auto-rows:220px}}
+    /* Events */
+    .events{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+    @media (max-width:900px){.events{grid-template-columns:1fr}}
+    .event{display:flex;gap:16px}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:.55rem}
+    /* Amenities */
+    .amenities{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:900px){.amenities{grid-template-columns:repeat(2,1fr)}}
+    .amenity{display:flex;gap:12px;align-items:flex-start;border:1px solid #eddcc6;border-radius:16px;padding:14px;background:#fff}
+    /* CTA stripe */
+    .stripe{background:linear-gradient(90deg,var(--choco-500),var(--choco-300));color:#fff;border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .stripe .btn{background:#fff;color:var(--choco-700)}
+    /* Footer */
+    footer{background:var(--choco-900);color:#f9f5ef;padding:40px 0;margin-top:60px}
+    footer a{color:#f2d7bd}
+    .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+    @media (max-width:900px){.footgrid{grid-template-columns:1fr}}
+    .copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:18px;padding-top:12px;font-size:.9rem;color:#f5e9da}
+    /* Fancy chocolate drip separator */
+    .drip{height:70px;background:
+      radial-gradient(25px 30px at 10% 0%, var(--choco-500) 60%, transparent 61%) bottom left/100px 100% repeat-x,
+      radial-gradient(22px 28px at 35% 0%, var(--choco-500) 60%, transparent 61%) bottom left/100px 100% repeat-x,
+      radial-gradient(28px 34px at 60% 0%, var(--choco-500) 60%, transparent 61%) bottom left/100px 100% repeat-x,
+      radial-gradient(24px 30px at 85% 0%, var(--choco-500) 60%, transparent 61%) bottom left/100px 100% repeat-x,
+      linear-gradient(var(--choco-500), var(--choco-600));
+      border-bottom:1px solid #2e190d
+    }
+    /* Utility */
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <a class="logo" href="#top" aria-label="Chocolate Haven Hotel">
+        <!-- Cocoa bean logo -->
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9b5a30"/>
+              <stop offset="1" stop-color="#3b2214"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 30c0-12 10-22 20-22s20 10 20 22-10 26-20 26S12 42 12 30Z" fill="url(#g)"/>
+          <path d="M32 8c6 9 9 29 0 48" stroke="#f0dfc7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Chocolate Haven
+      </a>
+      <nav aria-label="Primary">
+        <a href="#rooms">Rooms</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="btn" style="margin-left:8px">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Boutique • Cocoa‑Infused • 5★ Service</span>
+          <h1>Indulge at the <span style="color:var(--choco-500)">Chocolate Haven Hotel</span></h1>
+          <p class="lead">Where every detail is crafted like fine couverture—silky beds, velvet lounges, and a menu kissed by cacao.</p>
+          <div class="badges">
+            <span class="pill" title="Bean to Bar Spa">Bean‑to‑Bar Spa</span>
+            <span class="pill" title="Rooftop Cocoa Garden">Cocoa Garden</span>
+            <span class="pill" title="Hot Chocolate On Tap">Hot‑Choc on tap</span>
+          </div>
+          <a href="#rooms" class="btn">Explore Rooms</a>
+          <a href="#gallery" class="btn alt">See Photos</a>
+        </div>
+        <!-- Hero illustration: Chocolate hotel facade -->
+        <div class="card" aria-label="Illustration of the Chocolate Haven Hotel">
+          <svg viewBox="0 0 1200 800" role="img" aria-labelledby="heroTitle heroDesc">
+            <title id="heroTitle">Chocolate Haven Hotel Illustration</title>
+            <desc id="heroDesc">A boutique hotel facade built from chocolate bars with caramel windows and mint greenery.</desc>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff4e9"/>
+                <stop offset="1" stop-color="#ffeadd"/>
+              </linearGradient>
+              <linearGradient id="bar" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6d3a22"/>
+                <stop offset="1" stop-color="#3b2214"/>
+              </linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7efe6"/>
+                <stop offset="1" stop-color="#ead9c6"/>
+              </linearGradient>
+              <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#48c2a6"/>
+                <stop offset="1" stop-color="#2c8b74"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="800" fill="url(#sky)"/>
+            <!-- Ground -->
+            <rect y="650" width="1200" height="150" fill="#f0dfc7"/>
+            <!-- Building body -->
+            <g transform="translate(180,180)">
+              <rect width="840" height="480" rx="22" fill="url(#bar)"/>
+              <!-- Chocolate grooves -->
+              <g stroke="#2a170c" stroke-width="6" opacity=".4">
+                <path d="M140 0 v480"/><path d="M280 0 v480"/><path d="M420 0 v480"/>
+                <path d="M560 0 v480"/><path d="M700 0 v480"/>
+                <path d="M0 120 h840"/><path d="M0 240 h840"/><path d="M0 360 h840"/>
+              </g>
+              <!-- Windows -->
+              <g fill="url(#glass)">
+                <!-- 3 rows x 6 cols -->
+                <g transform="translate(50,40)">
+                  <g id="col"/>
+                </g>
+              </g>
+              <!-- Door -->
+              <g transform="translate(370,320)">
+                <rect width="100" height="160" rx="10" fill="#9b5a30" stroke="#2a170c" stroke-width="5"/>
+                <circle cx="80" cy="100" r="6" fill="#f0dfc7"/>
+              </g>
+            </g>
+            <!-- Mint trees -->
+            <g>
+              <circle cx="140" cy="640" r="60" fill="url(#tree)"/>
+              <rect x="130" y="640" width="18" height="50" fill="#3b2214"/>
+              <circle cx="1060" cy="640" r="60" fill="url(#tree)"/>
+              <rect x="1051" y="640" width="18" height="50" fill="#3b2214"/>
+            </g>
+            <!-- Hot chocolate sign -->
+            <g transform="translate(470,120)">
+              <rect width="260" height="60" rx="14" fill="#824425" stroke="#2a170c" stroke-width="5"/>
+              <text x="130" y="40" font-family="Poppins,Arial" font-size="28" text-anchor="middle" fill="#fff">Chocolate Haven</text>
+            </g>
+            <script>
+              // draw window grid procedurally
+              (function(){
+                const root = document.querySelector('#col').parentNode;
+                const startX = 50, startY = 20; let x=0,y=0;
+                for(let r=0;r<3;r++){
+                  for(let c=0;c<6;c++){
+                    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+                    g.setAttribute('transform',`translate(${startX+c*120},${startY+r*140})`);
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+                    rect.setAttribute('width','80'); rect.setAttribute('height','100');
+                    rect.setAttribute('rx','10'); rect.setAttribute('fill','url(#glass)');
+                    rect.setAttribute('stroke','#9b5a30'); rect.setAttribute('stroke-width','4');
+                    g.appendChild(rect); root.appendChild(g);
+                  }
+                }
+              })();
+            </script>
+          </svg>
+        </div>
+      </div>
+      <div class="drip" aria-hidden="true"></div>
+    </section>
+
+    <!-- Booking -->
+    <section id="book">
+      <div class="container">
+        <div class="card pad">
+          <h2>Book Your Stay</h2>
+          <p class="lead">Plan your cocoa‑escape. Real‑time availability integrates easily once you connect a backend—this demo validates dates and estimates price.</p>
+          <form class="booking" id="bookingForm">
+            <label class="hidden" for="checkin">Check‑in</label>
+            <input id="checkin" name="checkin" type="date" required />
+            <label class="hidden" for="checkout">Check‑out</label>
+            <input id="checkout" name="checkout" type="date" required />
+            <label class="hidden" for="guests">Guests</label>
+            <select id="guests" name="guests" required>
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+            </select>
+            <label class="hidden" for="roomtype">Room Type</label>
+            <select id="roomtype" name="roomtype" required>
+              <option value="classic">Classic Cocoa</option>
+              <option value="deluxe" selected>Deluxe Ganache</option>
+              <option value="suite">Signature Truffle Suite</option>
+            </select>
+            <button class="btn" type="submit">Check Availability</button>
+          </form>
+          <p id="quote" style="margin-top:12px;font-weight:600"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms">
+      <div class="container">
+        <h2>Rooms & Suites</h2>
+        <p class="lead">Each space is a different bar in our collection—dark, milk, or white—finished with praline textures and caramel accents.</p>
+        <div class="grid-3">
+          <!-- Room Card 1 -->
+          <article class="room card">
+            <svg viewBox="0 0 800 420" role="img" aria-labelledby="r1t r1d">
+              <title id="r1t">Classic Cocoa Room</title>
+              <desc id="r1d">Cozy room with cocoa‑colored headboard and caramel lighting.</desc>
+              <defs>
+                <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f7efe6"/>
+                  <stop offset="1" stop-color="#e9d6c3"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="420" fill="url(#wall1)"/>
+              <rect x="60" y="250" width="680" height="120" fill="#6d3a22" rx="10"/>
+              <rect x="120" y="180" width="220" height="80" fill="#824425" rx="12"/>
+              <rect x="460" y="180" width="220" height="80" fill="#9b5a30" rx="12"/>
+              <circle cx="400" cy="200" r="6" fill="#f0dfc7"/>
+            </svg>
+            <div class="pad">
+              <h3>Classic Cocoa</h3>
+              <p>Warm and comforting with handcrafted cocoa‑wood furniture.</p>
+              <div class="meta"><span>22 m² • Queen</span><span class="price">from €129/night</span></div>
+            </div>
+          </article>
+          <!-- Room Card 2 -->
+          <article class="room card">
+            <svg viewBox="0 0 800 420" role="img" aria-labelledby="r2t r2d">
+              <title id="r2t">Deluxe Ganache Room</title>
+              <desc id="r2d">Spacious room with ganache tones, cocoa sofa and window.</desc>
+              <rect width="800" height="420" fill="#fff8ef"/>
+              <rect x="60" y="260" width="680" height="110" fill="#9b5a30" rx="10"/>
+              <rect x="120" y="170" width="220" height="90" fill="#6d3a22" rx="12"/>
+              <rect x="420" y="120" width="260" height="120" fill="#e6d1bd" rx="10"/>
+              <line x1="550" y1="120" x2="550" y2="240" stroke="#c9b39e" stroke-width="6"/>
+            </svg>
+            <div class="pad">
+              <h3>Deluxe Ganache</h3>
+              <p>Extra space, rain‑shower, and nightly turn‑down with artisanal truffles.</p>
+              <div class="meta"><span>30 m² • King</span><span class="price">from €179/night</span></div>
+            </div>
+          </article>
+          <!-- Room Card 3 -->
+          <article class="room card">
+            <svg viewBox="0 0 800 420" role="img" aria-labelledby="r3t r3d">
+              <title id="r3t">Signature Truffle Suite</title>
+              <desc id="r3d">Suite with hot‑chocolate tub and balcony.</desc>
+              <defs>
+                <linearGradient id="tub" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6d3a22"/>
+                  <stop offset="1" stop-color="#824425"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="420" fill="#fff8ef"/>
+              <ellipse cx="280" cy="290" rx="180" ry="60" fill="#e8d4bd"/>
+              <ellipse cx="280" cy="290" rx="150" ry="40" fill="url(#tub)"/>
+              <rect x="480" y="120" width="250" height="160" fill="#e6d1bd" rx="14"/>
+              <circle cx="605" cy="190" r="30" fill="#ffffff" opacity=".5"/>
+            </svg>
+            <div class="pad">
+              <h3>Signature Truffle Suite</h3>
+              <p>Private balcony, soaking tub (yes, it resembles hot chocolate), and butler service.</p>
+              <div class="meta"><span>52 m² • King + Lounge</span><span class="price">from €279/night</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <h2>Hotel Gallery</h2>
+        <p class="lead">Illustrated previews of our chocolate‑forward spaces. Replace with real photos anytime—just swap the <code>&lt;svg&gt;</code>s or file paths.</p>
+        <div class="gallery">
+          <div>
+            <!-- Rooftop cocoa garden -->
+            <svg viewBox="0 0 800 400" role="img" aria-label="Rooftop cocoa garden at sunset">
+              <defs>
+                <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd9a8"/>
+                  <stop offset="1" stop-color="#ffb36b"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="400" fill="#ffe9d6"/>
+              <circle cx="650" cy="90" r="60" fill="url(#sun)"/>
+              <rect x="60" y="260" width="680" height="40" fill="#6d3a22"/>
+              <g fill="#3aa688">
+                <circle cx="120" cy="260" r="50"/>
+                <circle cx="200" cy="250" r="40"/>
+                <circle cx="170" cy="270" r="35"/>
+              </g>
+              <rect x="500" y="210" width="140" height="70" fill="#9b5a30" rx="10"/>
+            </svg>
+          </div>
+          <div>
+            <!-- Bean‑to‑bar spa -->
+            <svg viewBox="0 0 800 400" role="img" aria-label="Bean to bar spa with chocolate stones">
+              <rect width="800" height="400" fill="#fffaf3"/>
+              <ellipse cx="400" cy="260" rx="200" ry="70" fill="#e8d4bd"/>
+              <ellipse cx="400" cy="260" rx="170" ry="45" fill="#6d3a22"/>
+              <circle cx="290" cy="245" r="10" fill="#3b2214"/>
+              <circle cx="350" cy="240" r="12" fill="#3b2214"/>
+              <circle cx="500" cy="250" r="9" fill="#3b2214"/>
+            </svg>
+          </div>
+          <div>
+            <!-- Lobby -->
+            <svg viewBox="0 0 800 400" role="img" aria-label="Lobby with caramel chandelier">
+              <rect width="800" height="400" fill="#fff8ef"/>
+              <rect x="100" y="250" width="600" height="100" fill="#9b5a30" rx="16"/>
+              <circle cx="400" cy="120" r="60" fill="#c97b2a" opacity=".85"/>
+              <rect x="160" y="200" width="120" height="40" fill="#6d3a22" rx="8"/>
+              <rect x="520" y="200" width="120" height="40" fill="#6d3a22" rx="8"/>
+            </svg>
+          </div>
+          <div>
+            <!-- Dessert bar -->
+            <svg viewBox="0 0 800 400" role="img" aria-label="Dessert bar with pralines">
+              <rect width="800" height="400" fill="#fffaf3"/>
+              <rect x="120" y="260" width="560" height="80" fill="#6d3a22" rx="10"/>
+              <g fill="#c97b2a">
+                <circle cx="220" cy="250" r="16"/>
+                <circle cx="270" cy="250" r="16"/>
+                <circle cx="320" cy="250" r="16"/>
+                <circle cx="370" cy="250" r="16"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <!-- Ballroom -->
+            <svg viewBox="0 0 800 400" role="img" aria-label="Ballroom prepared for events">
+              <rect width="800" height="400" fill="#fff4e9"/>
+              <rect x="100" y="240" width="600" height="120" fill="#e8d4bd"/>
+              <g fill="#6d3a22">
+                <rect x="140" y="260" width="100" height="60" rx="8"/>
+                <rect x="560" y="260" width="100" height="60" rx="8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events">
+      <div class="container">
+        <h2>Events & Experiences</h2>
+        <div class="events">
+          <div class="card pad">
+            <div class="event"><div class="dot"></div><div><h3>Cocoa Ceremony at Sunset</h3><p>Guided tasting of single‑origin drinking chocolates on the rooftop garden.</p><small>Daily • 18:30</small></div></div>
+            <div class="event"><div class="dot"></div><div><h3>Bean‑to‑Bar Workshop</h3><p>Roast, winnow, grind—make your own 70% bar with our chocolatiers.</p><small>Wed & Sat • 14:00</small></div></div>
+            <div class="event"><div class="dot"></div><div><h3>Praline Pairing Night</h3><p>Five pralines paired with fortified wines and teas.</p><small>Fri • 20:00</small></div></div>
+          </div>
+          <aside class="card pad">
+            <h3>Weddings, Retreats & Private Hire</h3>
+            <p>Our ballroom seats 180 with a caramel chandelier centerpiece and customizable dessert tables.</p>
+            <a href="#contact" class="btn">Plan an Event</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amenities -->
+    <section id="amenities">
+      <div class="container">
+        <h2>Amenities</h2>
+        <div class="amenities">
+          <div class="amenity"><span aria-hidden="true">🍫</span><div><strong>Bean‑to‑Bar Spa</strong><br/><small>Cocoa scrubs, butter wraps, sauna.</small></div></div>
+          <div class="amenity"><span aria-hidden="true">🏊</span><div><strong>Heated Pool</strong><br/><small>Outdoor deck with mint cabanas.</small></div></div>
+          <div class="amenity"><span aria-hidden="true">🍷</span><div><strong>Pairing Lounge</strong><br/><small>Truffles & dessert wines list.</small></div></div>
+          <div class="amenity"><span aria-hidden="true">📶</span><div><strong>Fast Wi‑Fi</strong><br/><small>Everywhere. Yes, even the garden.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="stripe">
+          <div>
+            <h3 style="margin:0">Limited: Sweet September</h3>
+            <p style="margin:.2rem 0 0">Stay 3 nights, get 1 tasting flight on the house.</p>
+          </div>
+          <a class="btn" href="#book">Grab the Offer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Map -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact & Location</h2>
+        <div class="events">
+          <div class="card pad">
+            <h3>Write to Us</h3>
+            <form id="contactForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Email" required />
+              </div>
+              <textarea placeholder="How can we sweeten your day?" rows="5" style="width:100%;margin-top:10px;padding:10px;border:1px solid #e8d4bd;border-radius:12px" required></textarea>
+              <button class="btn" type="submit" style="margin-top:10px">Send Message</button>
+              <p id="contactNote" style="margin-top:8px;font-weight:600"></p>
+            </form>
+          </div>
+          <aside class="card pad" aria-label="Map placeholder">
+            <h3>Find Us</h3>
+            <p>123 Cocoa Lane, Praline District</p>
+            <svg viewBox="0 0 600 360" role="img" aria-label="Stylized map with location pin">
+              <rect width="600" height="360" fill="#fff8ef"/>
+              <path d="M0 260 C 200 200, 400 320, 600 260" fill="none" stroke="#e8d4bd" stroke-width="10"/>
+              <circle cx="420" cy="210" r="10" fill="#3aa688"/>
+              <path d="M420 210 L420 300" stroke="#3aa688" stroke-width="4"/>
+              <circle cx="420" cy="300" r="18" fill="#c97b2a"/>
+            </svg>
+            <small>Embed your Google Maps iframe here.</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footgrid">
+        <div>
+          <div class="logo" style="color:#fff"><svg viewBox="0 0 64 64" width="28" height="28"><path d="M12 30c0-12 10-22 20-22s20 10 20 22-10 26-20 26S12 42 12 30Z" fill="#9b5a30"/><path d="M32 8c6 9 9 29 0 48" stroke="#f0dfc7" stroke-width="3" stroke-linecap="round"/></svg>Chocolate Haven</div>
+          <p>Chocolate‑themed boutique stays. Crafted with love and cacao.</p>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <ul style="list-style:none;padding:0;margin-top:8px">
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Get Updates</strong>
+          <form id="newsForm" style="margin-top:8px">
+            <input type="email" placeholder="Email address" required style="width:100%;padding:.8rem;border-radius:12px;border:1px solid #e8d4bd"/>
+            <button class="btn" style="margin-top:8px;width:100%" type="submit">Subscribe</button>
+            <p id="newsNote" style="margin:.4rem 0 0"></p>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Chocolate Haven Hotel • All cocoa reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // Helpers
+    const fmt = (n)=> n.toLocaleString(undefined,{style:'currency',currency:'EUR'});
+    const todayISO = ()=> new Date().toISOString().slice(0,10);
+
+    // Init dates
+    const cin = document.getElementById('checkin');
+    const cout = document.getElementById('checkout');
+    const quote = document.getElementById('quote');
+    const roomtype = document.getElementById('roomtype');
+    const guests = document.getElementById('guests');
+
+    cin.min = todayISO();
+    cout.min = todayISO();
+
+    // Simple nightly rates
+    const rates = { classic:129, deluxe:179, suite:279 };
+
+    function nightsBetween(a,b){
+      const A = new Date(a), B = new Date(b);
+      return Math.max(0, Math.round((B-A)/(1000*60*60*24)));
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const n = nightsBetween(cin.value, cout.value);
+      if(!n){ quote.textContent = 'Please pick a valid date range.'; return; }
+      const base = rates[roomtype.value];
+      const addl = Math.max(0, (parseInt(guests.value,10)-2))*25; // 25€ per extra guest beyond 2
+      const total = n*(base+addl);
+      quote.textContent = `Estimated total for ${n} night(s): ${fmt(total)} · (no card required in demo)`;
+    });
+
+    // Contact
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('contactNote').textContent = 'Thanks! We will reply within one business day.';
+    });
+
+    // Newsletter
+    document.getElementById('newsForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('newsNote').textContent = 'Sweet! You are on the list.';
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
